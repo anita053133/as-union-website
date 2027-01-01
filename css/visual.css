@@ -1,0 +1,62 @@
+
+/* AS Union: visual refinement only. No content or layout changes. */
+:root{
+  --as-ease:cubic-bezier(.22,.61,.36,1);
+  --as-card-shadow:0 6px 24px rgba(38,61,56,.045);
+  --as-lift-shadow:0 12px 28px rgba(38,61,56,.11);
+}
+.nav-shell{box-shadow:0 3px 18px rgba(38,61,56,.035);transition:box-shadow .25s ease,background-color .25s ease}
+.nav-shell.as-scrolled{box-shadow:0 5px 22px rgba(38,61,56,.08)}
+.nav-links a{transition:color .22s ease,border-color .22s ease}
+.nav-links a:not(.active):hover{border-bottom-color:#dbae5870}
+.hero h1{letter-spacing:.045em}
+.official-hero{
+  background:radial-gradient(ellipse at 52% 46%,rgba(219,174,88,.09),rgba(102,136,106,.045) 44%,transparent 72%);
+}
+.official-hero img{filter:drop-shadow(0 9px 16px rgba(38,61,56,.07))}
+.section.alt{background:linear-gradient(155deg,#f2f4eb 0%,#eff2e9 55%,#ebefe6 100%)}
+.section.soft{background:linear-gradient(160deg,#f7f2e8,#f2ecdf)}
+.page-title h1,.section-head h2{color:var(--ink)}
+.annual-grid .stat strong,.summary-grid .stat strong{font-variant-numeric:tabular-nums}
+.stat,.teacher-card,.monthly-card,.book-card,.author-card,.experience article,.step,.wish-card,.panel,.feedback-grid figure{
+  box-shadow:var(--as-card-shadow);
+}
+.teacher-card,.monthly-card,.book-card,.author-card{
+  transition:transform .28s var(--as-ease),box-shadow .28s var(--as-ease),border-color .25s ease;
+}
+.teacher-card .portrait img{transition:transform .55s var(--as-ease)}
+.button{transition:transform .2s var(--as-ease),background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+.band{background:linear-gradient(115deg,#365c50,#294c44);box-shadow:0 10px 26px rgba(38,61,56,.09)}
+.training-banner,.feedback-grid figure,.detail .portrait{box-shadow:var(--as-card-shadow)}
+.cal-top button,.day>a,.tab,.toolbar select{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green-dark);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){
+  .teacher-card:hover,.monthly-card:hover,.book-card:hover,.author-card:hover{
+    transform:translateY(-4px);box-shadow:var(--as-lift-shadow);border-color:#b8c9b3;
+  }
+  .teacher-card:hover .portrait img{transform:scale(1.025)}
+  .button:not(.disabled):not(:disabled):hover{box-shadow:0 5px 13px rgba(38,61,56,.13)}
+  .button.gold:hover{background:#e4b965;border-color:#e4b965;color:#293c3b}
+  .cal-top button:hover{background:#edf1e8;border-color:#cad8c8}
+}
+/* Motion is finite, short, and kept separate from hover transforms. */
+@keyframes as-appear{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
+@keyframes as-hero-in{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes as-dialog-in{from{opacity:.1;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .hero>div:first-child{animation:as-hero-in .52s var(--as-ease) both}
+  .hero>.official-hero{animation:as-hero-in .6s .08s var(--as-ease) both}
+  .page-title{animation:as-hero-in .42s var(--as-ease) both}
+  .as-reveal-pending{opacity:0;translate:0 13px}
+  .as-reveal-enter{animation:as-appear .48s var(--as-ease) var(--as-reveal-delay,0ms) backwards}
+  .as-reveal-pending:focus-within,.as-reveal-enter:focus-within{opacity:1;translate:none;animation:none}
+  dialog[open]{animation:as-dialog-in .22s var(--as-ease) both}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .as-reveal-pending,.as-reveal-enter{opacity:1!important;translate:none!important;animation:none!important}
+  .teacher-card:hover,.monthly-card:hover,.book-card:hover,.author-card:hover,.button:hover,.teacher-card:hover .portrait img{transform:none!important}
+}
+@media print{
+  .as-reveal-pending,.as-reveal-enter,.hero>div:first-child,.hero>.official-hero,.page-title{opacity:1!important;translate:none!important;animation:none!important}
+}
